@@ -1,4 +1,5 @@
 
+  
 """
 FinDoc AI - Invoice Data Extractor
 Extracts basic financial fields from invoice text.
@@ -29,20 +30,19 @@ def extract_invoice_data(text):
             text
         ),
         "subtotal": extract_field(
-            r"Subtotal\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
+            r"\bSubtotal\b\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
             text
         ),
         "tax": extract_field(
-            r"(?:Tax|GST)\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
+            r"\b(?:Tax|GST)\b\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
             text
         ),
         "total": extract_field(
-            r"(?:Grand\s+)?Total\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
+            r"\b(?:Grand\s+)?Total\b\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
             text
         )
     }
 
-    # Remove thousands separators from amounts
     for field in ["subtotal", "tax", "total"]:
         if invoice[field] is not None:
             invoice[field] = invoice[field].replace(",", "")
@@ -68,4 +68,4 @@ if __name__ == "__main__":
 
     for field, value in extracted.items():
         print(f"{field}: {value}")
-  
+    
