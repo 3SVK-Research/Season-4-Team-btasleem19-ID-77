@@ -3,16 +3,18 @@
 
 ## 1. Overview
 
-This document records the initial testing of the FinDoc AI financial validation engine.
+This document records the testing of the FinDoc AI financial validation engine, invoice extraction component and integrated processing pipeline.
 
 ## 2. Testing Environment
 
-- Language: Python
-- Testing platform: Programiz Online Python Compiler
-- Testing approach: Direct execution of validation test cases
-- Test cases executed: 4
+- Programming Language: Python
+- Testing Platform: Programiz Online Python Compiler
+- Testing Approach: Direct execution using combined test scripts
+- Test Data: Sample invoices created for prototype evaluation
 
-## 3. Test Results
+## 3. Financial Validation Test Results
+
+Four validation test cases were executed.
 
 | Test Case | Expected Behaviour | Result |
 |---|---|---|
@@ -21,24 +23,97 @@ This document records the initial testing of the FinDoc AI financial validation 
 | Missing Field | Identify a missing required field | PASS |
 | Duplicate Invoice | Flag repeated invoice numbers | PASS |
 
-## 4. Test Summary
+### Financial Validation Summary
 
 - Total test cases: 4
 - Passed: 4
 - Failed: 0
+- Result: 4 out of 4 test cases passed.
 
-**Result: 4 out of 4 test cases passed.**
+## 4. Invoice Extraction Test Results
 
-## 5. Testing Notes
+The invoice extraction component was tested using sample invoice text.
 
-The tests used sample invoice records created for prototype evaluation.
+| Field | Expected Value | Result |
+|---|---|---|
+| Invoice Number | INV-2026-001 | PASS |
+| Vendor | ABC Traders | PASS |
+| Date | 2026-12-01 | PASS |
+| Subtotal | 1000.00 | PASS |
+| Tax | 180.00 | PASS |
+| Total | 1180.00 | PASS |
 
-The validation engine successfully demonstrated required-field checks, arithmetic consistency checks and duplicate invoice detection.
+### Invoice Extraction Summary
 
-Testing was performed using a combined test script in Programiz. The committed GitHub test file is maintained separately in `src/test_financial_validator.py`.
+- Total field checks: 6
+- Passed: 6
+- Failed: 0
+- Result: 6 out of 6 field checks passed.
 
-## 6. Current Development Status
+A pattern-matching issue involving the Subtotal and Total fields was identified and corrected using regular expression word boundaries.
 
-The initial financial validation prototype has passed its four sample tests.
+## 5. Integrated Pipeline Test Results
 
-Document extraction, broader validation and reporting features remain under development.
+The invoice extractor and financial validation engine were connected through the integrated processing pipeline.
+
+Two sample invoices were processed.
+
+| Invoice | Expected Result | Actual Result |
+|---|---|---|
+| INV-001 | VALID | PASS |
+| INV-002 | REVIEW_REQUIRED | PASS |
+
+### Invoice INV-001
+
+- Vendor: ABC Traders
+- Subtotal: 1000.00
+- Tax: 180.00
+- Document Total: 1180.00
+- Validation Status: VALID
+
+### Invoice INV-002
+
+- Vendor: XYZ Stores
+- Subtotal: 2000.00
+- Tax: 360.00
+- Expected Total: 2360.00
+- Document Total: 2300.00
+- Detected Finding: TOTAL_MISMATCH
+- Validation Status: REVIEW_REQUIRED
+
+The integrated pipeline correctly identified the arithmetic inconsistency in the second invoice.
+
+### Integrated Testing Summary
+
+- Sample invoices processed: 2
+- Correct validation outcomes: 2
+- Incorrect outcomes: 0
+- Result: Both sample invoice scenarios produced the expected outcomes.
+
+## 6. Overall Test Summary
+
+| Testing Component | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Financial Validation | 4 | 4 | 0 |
+| Invoice Extraction | 6 | 6 | 0 |
+| Integrated Pipeline | 2 | 2 | 0 |
+
+All executed sample tests produced their expected results.
+
+## 7. Testing Limitations
+
+- Testing was performed using sample invoice text.
+- The extraction component currently uses regular expressions to identify invoice fields.
+- Direct PDF extraction and Optical Character Recognition (OCR) have not yet been implemented or tested.
+- Testing was performed using combined scripts in Programiz Online Python Compiler.
+- The committed GitHub test file is maintained separately in `src/test_financial_validator.py`.
+- These results represent prototype testing and are not evidence of production-level performance.
+
+## 8. Current Development Status
+
+The initial financial validation prototype passed four sample tests. The invoice extraction component passed six field checks. The integrated pipeline successfully processed two sample invoices and identified an incorrect invoice total.
+
+Further development will focus on improving document processing, expanding validation coverage, strengthening error handling and developing evidence-based financial reporting.
+
+**Project:** FinDoc AI  
+**Status:** Prototype development and testing in progress.
