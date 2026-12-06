@@ -3,7 +3,7 @@
 
 ## 1. Overview
 
-This document records the testing of the FinDoc AI financial validation engine, invoice extraction component and integrated processing pipeline.
+This document records the prototype testing of the FinDoc AI financial validation engine, invoice extraction component, integrated processing pipeline and evidence-based financial reporting module.
 
 ## 2. Testing Environment
 
@@ -113,7 +113,7 @@ The updated pipeline was tested with three sample invoices processed together.
 - Incorrect outcomes: 0
 - Result: All three sample invoice outcomes matched expectations.
 
-## 7. Overall Test Summary
+## 7. Overall Initial Test Summary
 
 | Testing Component | Tests | Passed | Failed |
 |---|---:|---:|---:|
@@ -123,7 +123,7 @@ The updated pipeline was tested with three sample invoices processed together.
 | Multi-Invoice Detection | 3 | 3 | 0 |
 | **Total** | **15** | **15** | **0** |
 
-All executed sample tests produced their expected results.
+All executed initial sample tests produced their expected results.
 
 ## 8. Testing Limitations
 
@@ -143,3 +143,26 @@ Further development will focus on improving document processing, expanding valid
 **Project:** FinDoc AI
 
 **Status:** Prototype development and testing in progress.
+
+## 10. Evidence-Based Financial Reporting Test
+
+The financial report generator was tested in Programiz using two sample invoice records.
+
+| Test Case | Expected Behaviour | Result |
+|---|---|---|
+| Valid Invoice Report | Display VALID status and no findings | PASS |
+| Mismatch Report | Display REVIEW_REQUIRED with calculation evidence and review action | PASS |
+
+### Report Testing Summary
+
+- Sample invoices processed: 2
+- Valid invoice correctly reported: Yes
+- Incorrect total correctly explained: Yes
+- Evidence displayed: Subtotal, tax and document total
+- Human review action displayed: Yes
+- Result: Both report scenarios produced the expected output.
+
+### Testing Note
+
+The report generator was tested using a standalone Programiz script implementing the committed reporting logic. The committed GitHub module has not yet been tested through a direct module import.
+
