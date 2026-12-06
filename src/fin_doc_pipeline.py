@@ -1,50 +1,85 @@
 
 """
 FinDoc AI - Integrated Financial Document Pipeline
-Extracts invoice data and validates financial records.
+Extracts, validates and checks multiple financial invoices.
 """
 
 from invoice_extractor import extract_invoice_data
 from financial_validator import validate_invoices
 
 
+def process_invoice_texts(invoice_texts):
+    """Extract and validate multiple invoices."""
+
+    extracted_invoices = [
+        extract_invoice_data(text)
+        for text in invoice_texts
+    ]
+
+    results = validate_invoices(extracted_invoices)
+
+    return extracted_invoices, results
+
+
 def process_invoice_text(invoice_text):
-    """Extract and validate one invoice."""
+    """Process a single invoice."""
 
-    extracted_invoice = extract_invoice_data(invoice_text)
+    invoices, results = process_invoice_texts([invoice_text])
 
-    results = validate_invoices([extracted_invoice])
-
-    return extracted_invoice, results
+    return invoices[0], results
 
 
 if __name__ == "__main__":
 
-    sample_invoice = """
-    FINANCIAL INVOICE
-    Invoice Number: INV-2026-001
-    Vendor: ABC Traders
-    Date: 2026-12-01
-    Subtotal: 1000.00
-    GST: 180.00
-    Grand Total: 1180.00
-    """
+    sample_invoices = [
+        """
+        Invoice Number: INV-001
+        Vendor: ABC Traders
+        Date: 2026-12-01
+        Subtotal: 1000.00
+        GST: 180.00
+        Grand Total: 1180.00
+        """,
+        """
+        Invoice Number: INV-002
+        Vendor: XYZ Stores
+        Date: 2026-12-02
+        Subtotal: 2000.00
+        GST: 360.00
+        Grand Total: 2300.00
+        """,
+        """
+        Invoice Number: INV-001
+        Vendor: ABC Traders
+        Date: 2026-12-01
+        Subtotal: 1000.00
+        GST: 180.00
+        Grand Total: 1180.00
+        """
+    ]
 
-    invoice, results = process_invoice_text(sample_invoice)
+    invoices, results = process_invoice_texts(sample_invoices)
 
-    print("FINDOC AI - INTEGRATED PIPELINE")
-    print("=" * 40)
+    print("FINDOC AI - MULTI-INVOICE PIPELINE")
+    print("=" * 45)
 
-    print("\nEXTRACTED INVOICE DATA")
-    for field, value in invoice.items():
-        print(f"{field}: {value}")
+    for invoice, result in zip(invoices, results):
 
-    print("\nVALIDATION REPORT")
-    for result in results:
-        print(f"Status: {result['status']}")
+        print("\nInvoice:", invoice["invoice_number"])
+        print("Vendor:", invoice["vendor"])
+        print("Subtotal:", invoice["subtotal"])
+        print("Tax:", invoice["tax"])
+        print("Total:", invoice["total"])
+
+        print("Status:", result["status"])
 
         if result["findings"]:
             for finding in result["findings"]:
-                print(f"{finding['type']}: {finding['message']}")
+                print(
+                    finding["type"] + ":",
+                    finding["message"]
+                )
         else:
             print("No validation issues found.")
+
+    print("\nPIPELINE PROCESSING COMPLETED")
