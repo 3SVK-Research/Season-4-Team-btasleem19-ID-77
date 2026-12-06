@@ -90,17 +90,42 @@ The integrated pipeline correctly identified the arithmetic inconsistency in the
 - Incorrect outcomes: 0
 - Result: Both sample invoice scenarios produced the expected outcomes.
 
-## 6. Overall Test Summary
+## 6. Multi-Invoice Duplicate Detection Test
+
+The updated pipeline was tested with three sample invoices processed together.
+
+| Invoice | Expected Result | Actual Result |
+|---|---|---|
+| INV-001 (First record) | Duplicate detected | PASS |
+| INV-002 | Total mismatch detected | PASS |
+| INV-001 (Repeated record) | Duplicate detected | PASS |
+
+### Test Findings
+
+- INV-001: Flagged as POSSIBLE_DUPLICATE.
+- INV-002: Flagged as TOTAL_MISMATCH.
+- Repeated INV-001: Flagged as POSSIBLE_DUPLICATE.
+
+### Multi-Invoice Testing Summary
+
+- Sample invoices processed: 3
+- Correct validation outcomes: 3
+- Incorrect outcomes: 0
+- Result: All three sample invoice outcomes matched expectations.
+
+## 7. Overall Test Summary
 
 | Testing Component | Tests | Passed | Failed |
 |---|---:|---:|---:|
 | Financial Validation | 4 | 4 | 0 |
 | Invoice Extraction | 6 | 6 | 0 |
 | Integrated Pipeline | 2 | 2 | 0 |
+| Multi-Invoice Detection | 3 | 3 | 0 |
+| **Total** | **15** | **15** | **0** |
 
 All executed sample tests produced their expected results.
 
-## 7. Testing Limitations
+## 8. Testing Limitations
 
 - Testing was performed using sample invoice text.
 - The extraction component currently uses regular expressions to identify invoice fields.
@@ -109,11 +134,12 @@ All executed sample tests produced their expected results.
 - The committed GitHub test file is maintained separately in `src/test_financial_validator.py`.
 - These results represent prototype testing and are not evidence of production-level performance.
 
-## 8. Current Development Status
+## 9. Current Development Status
 
-The initial financial validation prototype passed four sample tests. The invoice extraction component passed six field checks. The integrated pipeline successfully processed two sample invoices and identified an incorrect invoice total.
+The initial financial validation prototype passed four sample tests. The invoice extraction component passed six field checks. The integrated pipeline successfully processed two sample invoices and identified an incorrect invoice total. The updated multi-invoice pipeline also passed three sample invoice outcome checks, including duplicate detection.
 
 Further development will focus on improving document processing, expanding validation coverage, strengthening error handling and developing evidence-based financial reporting.
 
-**Project:** FinDoc AI  
+**Project:** FinDoc AI
+
 **Status:** Prototype development and testing in progress.
