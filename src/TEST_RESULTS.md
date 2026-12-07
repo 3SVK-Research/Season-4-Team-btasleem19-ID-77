@@ -232,3 +232,34 @@ The automated workflow successfully executed the committed test file using:
 All eight tests returned `ok`, and the test runner reported `Ran 8 tests` followed by `OK`.
 
 These results verify the financial validation unit tests. They do not yet represent full end-to-end testing of every project component.
+
+
+## 13. Combined GitHub Actions Automated Test Run
+
+The automated test suite was expanded to include both the financial validation module and the invoice extraction module.
+
+### Test Results
+
+| Test Module | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| Financial Validator | 8 | 8 | 0 |
+| Invoice Extractor | 4 | 4 | 0 |
+| **Total** | **12** | **12** | **0** |
+
+### Execution Details
+
+- Platform: GitHub Actions
+- Python Version: 3.11
+- Workflow: FinDoc AI Python Tests
+- Workflow Run: #4
+- Test Command: `python -m unittest discover -v`
+- Result: 12 tests passed, 0 failed.
+
+### Verification
+
+All 12 automated unit tests completed successfully. The tests directly imported and executed the committed financial validator and invoice extractor modules.
+
+These results verify the tested functionality of these two modules. They do not establish complete end-to-end testing of the entire FinDoc AI system.
+
+**Status:** Automated unit testing successful; further integration and document-processing tests remain in progress.
+
