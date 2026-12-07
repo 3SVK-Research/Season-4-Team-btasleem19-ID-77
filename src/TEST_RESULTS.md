@@ -166,3 +166,32 @@ The financial report generator was tested in Programiz using two sample invoice 
 
 The report generator was tested using a standalone Programiz script implementing the committed reporting logic. The committed GitHub module has not yet been tested through a direct module import.
 
+## 11. Combined Workflow Integration Test
+
+A combined Python script was executed in Programiz to test invoice extraction, financial validation, multi-invoice processing and evidence-based report generation together.
+
+Three sample invoice records were processed.
+
+| Invoice | Expected Outcome | Observed Outcome |
+|---|---|---|
+| INV-001 (First record) | VALID | PASS |
+| INV-002 | REVIEW_REQUIRED due to total mismatch | PASS |
+| INV-001 (Repeated record) | REVIEW_REQUIRED due to possible duplicate | PASS |
+
+### Observed Results
+
+- INV-001 (first record): VALID.
+- INV-002: TOTAL_MISMATCH detected; expected total 2360.00, document total 2300.00.
+- Repeated INV-001: POSSIBLE_DUPLICATE detected.
+- The report displayed calculation evidence and a human review action for the total mismatch.
+- The duplicate record was flagged for checking against original records.
+
+### Integration Testing Summary
+
+- Sample invoice records processed: 3
+- Expected outcomes observed: 3
+- Result: All three sample scenarios produced the expected output.
+
+### Testing Note
+
+This was a combined-script integration test in Programiz using implementations of the committed project logic. The GitHub modules were not imported directly as separate files in this test. Direct module-level integration testing remains a future verification step.
