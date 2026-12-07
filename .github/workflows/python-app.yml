@@ -1,3 +1,4 @@
+
 name: FinDoc AI Python Tests
 
 on:
@@ -23,6 +24,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run financial validator unit tests
+      - name: Run all Python unit tests
         working-directory: src
-        run: python -m unittest -v test_financial_validator.py
+        run: python -m unittest discover -v
