@@ -198,25 +198,37 @@ This was a combined-script integration test in Programiz using implementations o
 
 ## 12. Expanded Automated Unit Test Suite
 
-An expanded automated test suite has been added to `src/test_financial_validator.py`.
+An expanded automated test suite was added to `src/test_financial_validator.py` and executed against the committed Python modules using GitHub Actions.
 
-The suite contains eight test cases:
+### Test Results
 
-| Test Case | Purpose |
+| Test Case | Result |
 |---|---|
-| Valid Invoice | Verify correct invoice calculations |
-| Total Mismatch | Detect incorrect totals |
-| Missing Field | Identify missing required fields |
-| Duplicate Invoice | Detect repeated invoice numbers |
-| Invalid Number | Reject non-numeric amounts |
-| NaN Value | Reject NaN numeric values |
-| Infinity Value | Reject infinite numeric values |
-| Negative Amount | Flag negative financial amounts |
+| Valid Invoice | PASS |
+| Total Mismatch | PASS |
+| Missing Field | PASS |
+| Duplicate Invoice | PASS |
+| Invalid Number | PASS |
+| NaN Value | PASS |
+| Infinity Value | PASS |
+| Negative Amount | PASS |
 
-### Execution Status
+### Automated Testing Summary
 
-- Automated test cases added: 8
-- Execution status: Pending
-- Pass/fail results: Not yet verified
+- Total test cases: 8
+- Passed: 8
+- Failed: 0
+- Execution platform: GitHub Actions
+- Python version: 3.11
+- Workflow: FinDoc AI Python Tests
+- Workflow run: #1
+- Commit: a34a8c4
+- Final result: 8 out of 8 tests passed.
 
-These tests will be executed against the committed Python modules before their results are reported.
+The automated workflow successfully executed the committed test file using:
+
+`python -m unittest -v test_financial_validator.py`
+
+All eight tests returned `ok`, and the test runner reported `Ran 8 tests` followed by `OK`.
+
+These results verify the financial validation unit tests. They do not yet represent full end-to-end testing of every project component.
