@@ -1,7 +1,6 @@
-
 """
 FinDoc AI - Financial Validation Engine
-Checks invoice fields, arithmetic, tax and duplicate records.
+Checks invoice fields, arithmetic and duplicate records.
 """
 
 from decimal import Decimal, InvalidOperation
@@ -19,9 +18,15 @@ REQUIRED_FIELDS = [
 
 
 def to_decimal(value):
-    """Convert a value safely into Decimal."""
+    """Convert a value safely into a finite Decimal."""
     try:
-        return Decimal(str(value))
+        number = Decimal(str(value))
+
+        if not number.is_finite():
+            return None
+
+        return number
+
     except (InvalidOperation, ValueError, TypeError):
         return None
 
@@ -30,7 +35,6 @@ def validate_invoice(invoice):
     """Validate one invoice and return its findings."""
     findings = []
 
-    # Check required fields
     for field in REQUIRED_FIELDS:
         if invoice.get(field) in (None, ""):
             findings.append({
@@ -39,38 +43,31 @@ def validate_invoice(invoice):
                 "message": f"Missing required field: {field}"
             })
 
-    subtotal = to_decimal(invoice.get("subtotal"))
-    tax = to_decimal(invoice.get("tax"))
-    total = to_decimal(invoice.get("total"))
+    amounts = {}
 
-    # Check numeric values
-    for field, value in [
-        ("subtotal", subtotal),
-        ("tax", tax),
-        ("total", total)
-    ]:
+    for field in ["subtotal", "tax", "total"]:
+        value = to_decimal(invoice.get(field))
+        amounts[field] = value
+
         if value is None:
             findings.append({
                 "type": "INVALID_NUMBER",
                 "field": field,
-                "message": f"Invalid numeric value: {field}"
+                "message": f"Invalid or non-finite number: {field}"
             })
 
-    # Check negative values
-    for field, value in [
-        ("subtotal", subtotal),
-        ("tax", tax),
-        ("total", total)
-    ]:
-        if value is not None and value < 0:
+        elif value < 0:
             findings.append({
                 "type": "NEGATIVE_VALUE",
                 "field": field,
                 "message": f"Negative amount found: {field}"
             })
 
-    # Check arithmetic consistency
-    if subtotal is not None and tax is not None and total is not None:
+    subtotal = amounts["subtotal"]
+    tax = amounts["tax"]
+    total = amounts["total"]
+
+    if all(value is not None for value in [subtotal, tax, total]):
         expected_total = subtotal + tax
 
         if abs(expected_total - total) > Decimal("0.01"):
@@ -143,14 +140,6 @@ if __name__ == "__main__":
             "subtotal": "2000.00",
             "tax": "360.00",
             "total": "2300.00"
-        },
-        {
-            "invoice_number": "INV-001",
-            "vendor": "ABC Traders",
-            "date": "2026-12-01",
-            "subtotal": "1000.00",
-            "tax": "180.00",
-            "total": "1180.00"
         }
     ]
 
