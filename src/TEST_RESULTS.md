@@ -195,3 +195,28 @@ Three sample invoice records were processed.
 ### Testing Note
 
 This was a combined-script integration test in Programiz using implementations of the committed project logic. The GitHub modules were not imported directly as separate files in this test. Direct module-level integration testing remains a future verification step.
+
+## 12. Expanded Automated Unit Test Suite
+
+An expanded automated test suite has been added to `src/test_financial_validator.py`.
+
+The suite contains eight test cases:
+
+| Test Case | Purpose |
+|---|---|
+| Valid Invoice | Verify correct invoice calculations |
+| Total Mismatch | Detect incorrect totals |
+| Missing Field | Identify missing required fields |
+| Duplicate Invoice | Detect repeated invoice numbers |
+| Invalid Number | Reject non-numeric amounts |
+| NaN Value | Reject NaN numeric values |
+| Infinity Value | Reject infinite numeric values |
+| Negative Amount | Flag negative financial amounts |
+
+### Execution Status
+
+- Automated test cases added: 8
+- Execution status: Pending
+- Pass/fail results: Not yet verified
+
+These tests will be executed against the committed Python modules before their results are reported.
