@@ -5,6 +5,7 @@ from fin_doc_pipeline import (
     process_invoice_text,
     process_invoice_texts
 )
+from financial_report import generate_financial_report
 
 
 class TestFinDocPipeline(unittest.TestCase):
@@ -94,7 +95,55 @@ class TestFinDocPipeline(unittest.TestCase):
         self.assertEqual(results[0]["status"], "VALID")
         self.assertEqual(results[1]["status"], "REVIEW_REQUIRED")
 
+    def test_pipeline_to_financial_report(self):
+        texts = [
+            """
+            Invoice Number: INV-001
+            Vendor: ABC Traders
+            Date: 2026-12-01
+            Subtotal: 1000.00
+            GST: 180.00
+            Grand Total: 1180.00
+            """,
+            """
+            Invoice Number: INV-002
+            Vendor: XYZ Stores
+            Date: 2026-12-02
+            Subtotal: 2000.00
+            GST: 360.00
+            Grand Total: 2300.00
+            """
+        ]
+
+        invoices, results = process_invoice_texts(texts)
+        report = generate_financial_report(invoices, results)
+
+        self.assertIn("Invoice: INV-001", report)
+        self.assertIn("Status: VALID", report)
+        self.assertIn("Invoice: INV-002", report)
+        self.assertIn("Status: REVIEW_REQUIRED", report)
+        self.assertIn("TOTAL_MISMATCH", report)
+        self.assertIn("2000.00 + 360.00", report)
+        self.assertIn("Document total: 2300.00", report)
+        self.assertIn("Review the invoice calculation.", report)
+
+    def test_duplicate_detection_in_financial_report(self):
+        text = """
+        Invoice Number: INV-003
+        Vendor: Sample Traders
+        Date: 2026-12-03
+        Subtotal: 500.00
+        GST: 90.00
+        Grand Total: 590.00
+        """
+
+        invoices, results = process_invoice_texts([text, text])
+        report = generate_financial_report(invoices, results)
+
+        self.assertEqual(report.count("POSSIBLE_DUPLICATE"), 2)
+        self.assertIn("invoice number appears more than once", report)
+        self.assertIn("Check the original records", report)
+
 
 if __name__ == "__main__":
     unittest.main()
-    
