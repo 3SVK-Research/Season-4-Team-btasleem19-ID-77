@@ -263,3 +263,25 @@ These results verify the tested functionality of these two modules. They do not 
 
 **Status:** Automated unit testing successful; further integration and document-processing tests remain in progress.
 
+## 14. Financial Report Module — Automated Tests
+
+The financial reporting module was tested directly using GitHub Actions.
+
+**Test coverage:**
+- Report header and footer generation
+- Valid invoice reporting
+- Total mismatch evidence reporting
+- Duplicate invoice evidence reporting
+- General validation finding reporting
+
+**Verified result:**
+- Financial report tests: 5 passed
+- Previous automated tests: 16 passed
+- Total automated tests: 21 passed
+- Failed tests: 0
+- Environment: Python 3.11
+- GitHub Actions Run: #7
+- Commit: c4177c7
+
+**Status:** All 21 automated tests passed successfully. This verifies the validator, invoice extractor, integrated pipeline and financial report test cases. Full end-to-end document processing and AI integration remain pending.
+
