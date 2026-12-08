@@ -1,0 +1,100 @@
+
+import unittest
+
+from fin_doc_pipeline import (
+    process_invoice_text,
+    process_invoice_texts
+)
+
+
+class TestFinDocPipeline(unittest.TestCase):
+
+    def test_valid_invoice(self):
+        text = """
+        Invoice Number: INV-001
+        Vendor: ABC Traders
+        Date: 2026-12-01
+        Subtotal: 1000.00
+        GST: 180.00
+        Grand Total: 1180.00
+        """
+
+        invoice, results = process_invoice_text(text)
+
+        self.assertEqual(invoice["invoice_number"], "INV-001")
+        self.assertEqual(invoice["vendor"], "ABC Traders")
+        self.assertEqual(results[0]["status"], "VALID")
+        self.assertEqual(results[0]["findings"], [])
+
+    def test_total_mismatch(self):
+        text = """
+        Invoice Number: INV-002
+        Vendor: XYZ Stores
+        Date: 2026-12-02
+        Subtotal: 2000.00
+        GST: 360.00
+        Grand Total: 2300.00
+        """
+
+        invoice, results = process_invoice_text(text)
+
+        self.assertEqual(invoice["invoice_number"], "INV-002")
+        self.assertEqual(results[0]["status"], "REVIEW_REQUIRED")
+        self.assertIn(
+            "TOTAL_MISMATCH",
+            [finding["type"] for finding in results[0]["findings"]]
+        )
+
+    def test_duplicate_invoice_detection(self):
+        text = """
+        Invoice Number: INV-001
+        Vendor: ABC Traders
+        Date: 2026-12-01
+        Subtotal: 1000.00
+        GST: 180.00
+        Grand Total: 1180.00
+        """
+
+        invoices, results = process_invoice_texts([text, text])
+
+        self.assertEqual(len(invoices), 2)
+        self.assertEqual(len(results), 2)
+
+        for result in results:
+            self.assertEqual(result["status"], "REVIEW_REQUIRED")
+            self.assertIn(
+                "POSSIBLE_DUPLICATE",
+                [finding["type"] for finding in result["findings"]]
+            )
+
+    def test_multiple_invoice_processing(self):
+        texts = [
+            """
+            Invoice Number: INV-001
+            Vendor: ABC Traders
+            Date: 2026-12-01
+            Subtotal: 1000.00
+            GST: 180.00
+            Grand Total: 1180.00
+            """,
+            """
+            Invoice Number: INV-002
+            Vendor: XYZ Stores
+            Date: 2026-12-02
+            Subtotal: 2000.00
+            GST: 360.00
+            Grand Total: 2300.00
+            """
+        ]
+
+        invoices, results = process_invoice_texts(texts)
+
+        self.assertEqual(len(invoices), 2)
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0]["status"], "VALID")
+        self.assertEqual(results[1]["status"], "REVIEW_REQUIRED")
+
+
+if __name__ == "__main__":
+    unittest.main()
+    
