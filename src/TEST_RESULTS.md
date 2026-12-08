@@ -285,3 +285,40 @@ The financial reporting module was tested directly using GitHub Actions.
 
 **Status:** All 21 automated tests passed successfully. This verifies the validator, invoice extractor, integrated pipeline and financial report test cases. Full end-to-end document processing and AI integration remain pending.
 
+## 15. Full Pipeline and Financial Reporting Integration Tests
+
+The integrated pipeline and financial reporting modules were tested together using the committed GitHub Python modules.
+
+### Test Coverage
+- Valid invoice processing
+- Total mismatch detection
+- Duplicate invoice detection
+- Multiple invoice processing
+- Pipeline-to-financial-report integration
+- Duplicate detection in financial reports
+- Financial report evidence and human review actions
+
+### Verified Automated Test Results
+
+| Test Module | Tests Passed |
+|---|---:|
+| Integrated Pipeline and Reporting | 6 |
+| Financial Reporting | 5 |
+| Financial Validator | 8 |
+| Invoice Extractor | 4 |
+| **Total** | **23** |
+
+### Execution Details
+- Platform: GitHub Actions
+- Python Version: 3.11
+- Workflow: FinDoc AI Python Tests
+- Workflow Run: #9
+- Commit: 9aea1eb
+- Command: `python -m unittest discover -v`
+- Passed: 23
+- Failed: 0
+
+**Result:** All 23 automated tests passed. The pipeline now directly connects invoice extraction, financial validation and evidence-based financial reporting.
+
+**Limitations:** PDF extraction, OCR, AI-assisted analysis and production-scale testing remain pending.
+
