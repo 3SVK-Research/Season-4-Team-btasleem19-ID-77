@@ -1,15 +1,49 @@
-# 🚀 3SVK Season 4 Workspace — Team btasleem19
+🚀 3SVK Season 4 Workspace — Team btasleem19
 
 Welcome to the official project repository for Team btasleem19 in the 3SVK National Research & Cloud Innovation Challenge Season 4.
 
-- **Team Roster & Details**
-  - **Team Name / ID:** btasleem19 (ID: 77)
-  - **Team Leader:** Tasleem Begum (SD Signodia College of Arts and Commerce PG Centre, Osmania University) — [GitHub Profile](https://github.com/Tasleem-glitch)
+Team Roster & Details
 
-## 📦 Repository Structure & Submission Requirements
+- Team Name / ID: btasleem19 (ID: 77)
+- Team Leader: Tasleem Begum
+- Institution: SD Signodia College of Arts and Commerce PG Centre, Osmania University
+- GitHub Profile: "Tasleem-glitch" (https://github.com/Tasleem-glitch)
 
-All project components must be committed inside this repository:
+Project Information
 
-- `paper.md` — Technical Write-up / Research Paper submission
-- `/src/` — Source Code, Jupyter Notebooks, and Implementation Scripts
-- `/assets/` — Diagrams, Documentation, and Media Assets
+Project Title: FinDoc AI — Intelligent Financial Document Analysis, Validation and Evidence-Based Reporting
+
+FinDoc AI is a Python-based prototype designed to extract invoice information, validate financial calculations, detect duplicate invoices and generate evidence-based financial reports.
+
+Key Features
+
+- Invoice field extraction from text.
+- Financial calculation and required-field validation.
+- Duplicate invoice detection.
+- Evidence-based validation reports.
+- Automated Python testing through GitHub Actions.
+
+Repository Structure & Submission Requirements
+
+All project components are maintained inside this repository:
+
+File / Folder| Description
+"paper.md"| Technical write-up and research paper
+"/src/"| Python source code, implementation scripts and automated tests
+"/assets/"| Architecture diagrams and project documentation
+".github/workflows/"| Automated testing workflow
+
+Development and Testing Status
+
+- Core Python prototype implemented.
+- Invoice extraction, validation and reporting modules connected.
+- 23 automated tests passed; 0 failed in GitHub Actions run #9.
+- PDF ingestion, OCR and AI-assisted analysis remain future development tasks.
+
+Current Project Scope
+
+The current prototype processes invoice text and uses transparent financial validation rules. It is a research and development prototype, not a production financial auditing system. Human review is required for flagged results.
+
+Team Commitment
+
+This repository serves as the central workspace for the project's research paper, source code, documentation and implementation progress.
