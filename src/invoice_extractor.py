@@ -1,49 +1,80 @@
 
-  
 """
 FinDoc AI - Invoice Data Extractor
+
 Extracts basic financial fields from invoice text.
+Supports Indian currency formats and structured invoice labels.
 """
 
 import re
 
 
 def extract_field(pattern, text):
-    match = re.search(pattern, text, re.IGNORECASE | re.MULTILINE)
+    """Extract the first matching field from invoice text."""
+    match = re.search(
+        pattern,
+        text,
+        re.IGNORECASE | re.MULTILINE
+    )
     return match.group(1).strip() if match else None
 
 
 def extract_invoice_data(text):
-    """Extract basic invoice information from text."""
+    """
+    Extract invoice number, vendor, date, subtotal, tax and total.
+
+    Args:
+        text (str): Raw invoice text.
+
+    Returns:
+        dict: Extracted invoice fields.
+    """
+    if not isinstance(text, str):
+        raise TypeError("Invoice text must be a string.")
+
+    amount_pattern = (
+        r"([+-]?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?)"
+    )
+    currency_pattern = r"(?:₹|Rs\.?|INR)?\s*"
 
     invoice = {
         "invoice_number": extract_field(
-            r"Invoice\s*(?:Number|No\.?|#)\s*[:\-]?\s*([A-Z0-9\-\/]+)",
+            r"^\s*Invoice\s*(?:Number|No\.?|#)"
+            r"\s*[:\-]?\s*([A-Z0-9\-\/]+)",
             text
         ),
+
         "vendor": extract_field(
-            r"Vendor\s*[:\-]\s*(.+)",
+            r"^\s*Vendor\s*[:\-]\s*([^\r\n]+)",
             text
         ),
+
         "date": extract_field(
-            r"Date\s*[:\-]\s*(\d{4}-\d{2}-\d{2})",
+            r"^\s*Date\s*[:\-]\s*(\d{4}-\d{2}-\d{2})",
             text
         ),
+
         "subtotal": extract_field(
-            r"\bSubtotal\b\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
+            r"^\s*Subtotal\b\s*[:\-]?\s*"
+            + currency_pattern + amount_pattern,
             text
         ),
+
         "tax": extract_field(
-            r"\b(?:Tax|GST)\b\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
+            r"^\s*(?:Tax|GST)\b\s*[:\-]?\s*"
+            + currency_pattern + amount_pattern,
             text
         ),
+
         "total": extract_field(
-            r"\b(?:Grand\s+)?Total\b\s*[:\-]?\s*(?:₹|Rs\.?|INR)?\s*([\d,]+\.?\d*)",
+            r"^\s*(?:Grand\s+)?Total\b\s*[:\-]?\s*"
+            + currency_pattern + amount_pattern,
             text
         )
     }
 
-    for field in ["subtotal", "tax", "total"]:
+    # Normalize financial amounts by removing grouping commas.
+    for field in ("subtotal", "tax", "total"):
         if invoice[field] is not None:
             invoice[field] = invoice[field].replace(",", "")
 
@@ -56,9 +87,9 @@ if __name__ == "__main__":
     Invoice Number: INV-2026-001
     Vendor: ABC Traders
     Date: 2026-12-01
-    Subtotal: 1000.00
-    GST: 180.00
-    Grand Total: 1180.00
+    Subtotal: Rs. 1,000.00
+    GST: ₹180.00
+    Grand Total: INR 1,180.00
     """
 
     extracted = extract_invoice_data(sample_text)
@@ -68,4 +99,3 @@ if __name__ == "__main__":
 
     for field, value in extracted.items():
         print(f"{field}: {value}")
-    
