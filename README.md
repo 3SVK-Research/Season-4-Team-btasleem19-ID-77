@@ -13,14 +13,15 @@ Project Information
 
 Project Title: FinDoc AI — Intelligent Financial Document Analysis, Validation and Evidence-Based Reporting
 
-FinDoc AI is a Python-based prototype designed to extract invoice information, validate financial calculations, detect duplicate invoices and generate evidence-based financial reports.
+FinDoc AI is a Python-based prototype designed to extract invoice information from text, validate financial calculations, detect duplicate invoices and generate evidence-based financial reports.
 
 Key Features
 
 - Invoice field extraction from text.
 - Financial calculation and required-field validation.
+- Date format and calendar-date validation.
 - Duplicate invoice detection.
-- Evidence-based validation reports.
+- Evidence-based financial validation reports.
 - Automated Python testing through GitHub Actions.
 
 Repository Structure & Submission Requirements
@@ -37,7 +38,9 @@ Development and Testing Status
 
 - Core Python prototype implemented.
 - Invoice extraction, validation and reporting modules connected.
-- 23 automated tests passed; 0 failed in GitHub Actions run #9.
+- 34 automated tests passed; 0 failed.
+- Latest verified GitHub Actions workflow: FinDoc AI Python Tests — Run #19.
+- Python version: 3.11.
 - PDF ingestion, OCR and AI-assisted analysis remain future development tasks.
 
 Current Project Scope
