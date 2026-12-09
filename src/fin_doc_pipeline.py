@@ -1,4 +1,3 @@
-
 """
 FinDoc AI - Integrated Financial Document Pipeline
 Extracts, validates and checks multiple financial invoices.
@@ -10,6 +9,15 @@ from financial_validator import validate_invoices
 
 def process_invoice_texts(invoice_texts):
     """Extract and validate multiple invoices."""
+
+    if not isinstance(invoice_texts, list):
+        raise TypeError("Invoice texts must be provided as a list.")
+
+    for index, text in enumerate(invoice_texts):
+        if not isinstance(text, str):
+            raise TypeError(
+                f"Invoice at index {index} must be text."
+            )
 
     extracted_invoices = [
         extract_invoice_data(text)
@@ -23,6 +31,9 @@ def process_invoice_texts(invoice_texts):
 
 def process_invoice_text(invoice_text):
     """Process a single invoice."""
+
+    if not isinstance(invoice_text, str):
+        raise TypeError("Invoice input must be text.")
 
     invoices, results = process_invoice_texts([invoice_text])
 
