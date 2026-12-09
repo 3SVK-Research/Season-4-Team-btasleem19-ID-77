@@ -1,3 +1,4 @@
+
 import unittest
 from financial_validator import validate_invoice, validate_invoices
 
@@ -79,6 +80,62 @@ class TestFinancialValidator(unittest.TestCase):
         findings = validate_invoice(invoice)
 
         self.assertIn("NEGATIVE_VALUE", self.finding_types(findings))
+
+    def test_whitespace_required_field(self):
+        invoice = self.valid_invoice()
+        invoice["vendor"] = "   "
+
+        findings = validate_invoice(invoice)
+
+        self.assertIn("MISSING_FIELD", self.finding_types(findings))
+
+    def test_invalid_date_format(self):
+        invoice = self.valid_invoice()
+        invoice["date"] = "01-12-2026"
+
+        findings = validate_invoice(invoice)
+
+        self.assertIn("INVALID_DATE", self.finding_types(findings))
+
+    def test_invalid_calendar_date(self):
+        invoice = self.valid_invoice()
+        invoice["date"] = "2026-02-30"
+
+        findings = validate_invoice(invoice)
+
+        self.assertIn("INVALID_DATE", self.finding_types(findings))
+
+    def test_non_dictionary_invoice(self):
+        findings = validate_invoice("not an invoice")
+
+        self.assertIn("INVALID_RECORD", self.finding_types(findings))
+
+    def test_missing_amount_not_reported_as_invalid_number(self):
+        invoice = self.valid_invoice()
+        invoice["tax"] = None
+
+        findings = validate_invoice(invoice)
+        types = self.finding_types(findings)
+
+        self.assertIn("MISSING_FIELD", types)
+        self.assertNotIn("INVALID_NUMBER", types)
+
+    def test_validate_invoices_requires_list(self):
+        with self.assertRaises(TypeError):
+            validate_invoices("not a list")
+
+    def test_duplicate_invoice_case_and_whitespace(self):
+        first = self.valid_invoice()
+        second = self.valid_invoice()
+        second["invoice_number"] = " inv-101 "
+
+        results = validate_invoices([first, second])
+
+        for result in results:
+            self.assertIn(
+                "POSSIBLE_DUPLICATE",
+                self.finding_types(result["findings"])
+            )
 
 
 if __name__ == "__main__":
