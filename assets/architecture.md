@@ -1,50 +1,70 @@
+FinDoc AI — System Architecture
 
-# FinDoc AI — System Architecture
+1. Overview
 
-## Overview
+FinDoc AI is a Python-based research prototype for extracting invoice information from text, validating financial calculations, detecting duplicate invoices and generating evidence-based validation reports.
 
-FinDoc AI is designed to transform financial documents into structured, validated and traceable financial reports.
+The architecture separates implemented functionality from planned enhancements.
 
-## System Workflow
+2. Current Implemented Workflow
 
-```mermaid
 flowchart TD
-    A["Financial Document Input<br/>PDF, CSV, XLSX"] --> B["Document Processing"]
-    B --> C["Data Extraction<br/>Invoice number, vendor, date, amounts"]
-    C --> D["Data Normalization<br/>Standardized financial records"]
-    D --> E["Financial Validation Engine"]
-    E --> F["Duplicate Detection"]
-    E --> G["Arithmetic Validation"]
-    E --> H["Tax and Field Checks"]
-    F --> I["Findings and Evidence Layer"]
-    G --> I
-    H --> I
-    I --> J["AI-Assisted Explanation"]
-    J --> K["Financial Analysis Report"]
-    K --> L["Human Review and Verification"]
-```
+    A["Invoice Text Input"] --> B["Invoice Field Extraction"]
+    B --> C["Structured Invoice Records"]
+    C --> D["Financial Validation"]
+    D --> E["Duplicate Detection"]
+    E --> F["Findings and Calculation Evidence"]
+    F --> G["Financial Validation Report"]
+    G --> H["Human Review"]
 
-## Architecture Components
+3. Implemented Architecture Components
 
-1. **Document Input:** Accepts supported financial documents.
-2. **Document Processing:** Reads and prepares document content.
-3. **Data Extraction:** Identifies key financial fields.
-4. **Data Normalization:** Converts extracted values into consistent records.
-5. **Financial Validation Engine:** Runs mathematical and logical checks.
-6. **Duplicate Detection:** Identifies potentially repeated invoice records.
-7. **Findings and Evidence Layer:** Retains detected issues and their source references.
-8. **AI-Assisted Explanation:** Explains validation findings in understandable language.
-9. **Financial Analysis Report:** Presents results and exceptions.
-10. **Human Review:** Allows a person to verify findings before decisions are made.
+1. Invoice Text Input: Accepts invoice content as text.
+2. Invoice Field Extraction: Uses Python regular expressions to extract invoice number, vendor, date, subtotal, tax and total.
+3. Structured Invoice Records: Organizes extracted fields into consistent Python records.
+4. Financial Validation Engine: Uses Decimal arithmetic to validate required fields, numeric values and invoice totals.
+5. Duplicate Detection: Identifies repeated invoice numbers across processed records.
+6. Findings and Calculation Evidence: Records validation findings and supporting calculation details.
+7. Financial Validation Report: Generates readable reports with findings and recommended review actions.
+8. Human Review: Requires human verification before financial decisions are made.
 
-## Design Principles
+4. Planned Architecture Enhancements
 
-- Accuracy through deterministic financial calculations.
-- Transparency through source-linked evidence.
-- Human oversight for important financial decisions.
-- Responsible use of AI.
-- Protection of confidential financial information.
+The following components are proposed for future development and are not yet implemented:
 
-## Development Status
+- PDF and DOCX document ingestion.
+- OCR for scanned invoices.
+- Source-linked evidence with document page and field references.
+- AI-assisted explanations of financial findings.
+- Advanced financial anomaly analysis.
+- Interactive financial reporting interface.
 
-This diagram represents the proposed architecture. Individual components will be implemented and tested before being described as completed features.
+5. Design Principles
+
+- Accuracy: Use deterministic financial calculations.
+- Transparency: Show validation findings and calculation evidence.
+- Traceability: Maintain clear relationships between extracted records and validation results.
+- Human Oversight: Require review of flagged financial records.
+- Responsible AI: Keep AI explanations separate from verified calculation results.
+- Privacy: Use synthetic sample invoices during development and avoid exposing confidential financial information.
+
+6. Technology
+
+- Python 3.11
+- Regular expressions
+- Decimal arithmetic
+- Python standard library
+- Unittest
+- GitHub Actions
+
+7. Testing and Verification
+
+The current implementation has 23 automated tests passing and 0 failures in GitHub Actions workflow run #9.
+
+Testing covers invoice extraction, financial validation, duplicate detection, pipeline integration and report generation.
+
+8. Development Status
+
+Current status: Working Python prototype with automated tests.
+
+The architecture will be updated as additional components are implemented and verified. Planned enhancements must not be considered completed features until they have been developed and tested.
