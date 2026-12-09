@@ -8,6 +8,8 @@ The architecture separates implemented functionality from planned enhancements.
 
 2. Current Implemented Workflow
 
+The following diagram represents the current Python prototype:
+
 flowchart TD
     A["Invoice Text Input"] --> B["Invoice Field Extraction"]
     B --> C["Structured Invoice Records"]
