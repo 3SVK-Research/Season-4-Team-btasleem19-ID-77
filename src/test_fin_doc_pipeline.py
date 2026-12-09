@@ -144,6 +144,24 @@ class TestFinDocPipeline(unittest.TestCase):
         self.assertIn("invoice number appears more than once", report)
         self.assertIn("Check the original records", report)
 
+    def test_invoice_texts_must_be_a_list(self):
+        with self.assertRaisesRegex(
+            TypeError, "must be provided as a list"
+        ):
+            process_invoice_texts("not a list")
+
+    def test_each_invoice_must_be_text(self):
+        with self.assertRaisesRegex(
+            TypeError, "Invoice at index 1 must be text"
+        ):
+            process_invoice_texts(["valid text", 123])
+
+    def test_single_invoice_input_must_be_text(self):
+        with self.assertRaisesRegex(
+            TypeError, "Invoice input must be text"
+        ):
+            process_invoice_text(123)
+
 
 if __name__ == "__main__":
     unittest.main()
