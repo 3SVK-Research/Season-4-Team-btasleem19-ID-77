@@ -28,18 +28,17 @@ Repository Structure & Submission Requirements
 
 All project components are maintained inside this repository:
 
-File / Folder| Description
-"paper.md"| Technical write-up and research paper
-"/src/"| Python source code, implementation scripts and automated tests
-"/assets/"| Architecture diagrams and project documentation
-".github/workflows/"| Automated testing workflow
+- "paper.md" — Technical write-up and research paper.
+- "src/" — Python source code, implementation scripts and automated tests.
+- "assets/" — Architecture diagrams and project documentation.
+- ".github/workflows/" — Automated testing workflow.
 
 Development and Testing Status
 
 - Core Python prototype implemented.
 - Invoice extraction, validation and reporting modules connected.
-- 34 automated tests passed; 0 failed.
-- Latest verified GitHub Actions workflow: FinDoc AI Python Tests — Run #19.
+- 37 automated tests passed; 0 failed.
+- Latest verified GitHub Actions workflow: FinDoc AI Python Tests — Run #26.
 - Python version: 3.11.
 - PDF ingestion, OCR and AI-assisted analysis remain future development tasks.
 
