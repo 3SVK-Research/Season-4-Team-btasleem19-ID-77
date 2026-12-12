@@ -1,96 +1,108 @@
+FinDoc AI — Automated Test Results
 
-## 16. Expanded Financial Validation and Full Automated Test Verification
+16. Expanded Financial Validation and Automated Test Verification
 
 The financial validation engine was strengthened with additional input checks, date validation and safer handling of invalid invoice records.
 
 The automated test suite was expanded to verify these improvements.
 
-### New Financial Validation Coverage
+New Financial Validation Coverage
 
-- Whitespace-only required fields
-- Invalid date formats
-- Invalid calendar dates
-- Non-dictionary invoice records
-- Missing amounts without duplicate invalid-number findings
-- Invalid input type for invoice collections
-- Duplicate invoice detection with case and whitespace normalization
+- Whitespace-only required fields.
+- Invalid date formats.
+- Invalid calendar dates.
+- Non-dictionary invoice records.
+- Missing amounts without duplicate invalid-number findings.
+- Invalid input type for invoice collections.
+- Duplicate invoice detection with case and whitespace normalization.
 
-### Verified Automated Test Results
+Historical Verification
 
-| Test Module | Tests Passed | Failed |
-|---|---:|---:|
-| Financial Validator | 15 | 0 |
-| Invoice Extractor | 8 | 0 |
-| Integrated Pipeline | 6 | 0 |
-| Financial Reporting | 5 | 0 |
-| **Total** | **34** | **0** |
+- GitHub Actions workflow: FinDoc AI Python Tests
+- Python version: 3.11
+- Earlier test verification: 34 tests passed, 0 failed.
+- Workflow run: #19
 
-### Execution Details
-
-- Platform: GitHub Actions
-- Python Version: 3.11
-- Workflow: FinDoc AI Python Tests
-- Workflow Run: #19
-- Commit: `3ab09b1`
-- Command: `python -m unittest discover -v`
-- Passed: 34
-- Failed: 0
-
-### Verification
-
-The GitHub Actions log confirmed that all 34 tests completed successfully.
-
-The updated validator now checks required fields, date formats, financial amounts, arithmetic consistency and possible duplicate invoice numbers.
-
-The automated tests verify the committed invoice extraction, validation, processing pipeline and financial reporting modules.
-
-### Remaining Limitations
-
-PDF extraction, OCR, AI-assisted explanations and production-scale evaluation have not yet been implemented or verified.
-
-These results demonstrate successful automated prototype testing and do not establish production-level accuracy.
-
-**Current Status:** 34 automated tests passed; prototype development continues.
-17. Expanded Pipeline Input Validation and Full Automated Test Verification
+17. Expanded Pipeline Input Validation
 
 The integrated invoice processing pipeline was strengthened with input type validation.
 
-New Pipeline Test Coverage:
+New Pipeline Test Coverage
 
 - Rejects non-list invoice input.
 - Rejects non-text items in an invoice list.
 - Rejects non-text input for single-invoice processing.
 
-Verified Automated Test Results
+Historical Verification
+
+- Platform: GitHub Actions
+- Python version: 3.11
+- Workflow: FinDoc AI Python Tests
+- Workflow run: #26
+- Commit: "1fe35a5"
+- Tests passed: 37
+- Tests failed: 0
+
+18. Adaption AI Integration and Latest Automated Test Verification
+
+FinDoc AI was extended with an optional Adaption AI explanation module.
+
+The integration explains findings produced by the deterministic Python financial validation engine. The AI component does not replace the validation engine or independently determine whether an invoice is fraudulent.
+
+New Integration Coverage
+
+- Adaption explanation module input validation.
+- Missing API key handling.
+- Validation of invoice and result records.
+- Mocked Adaption client responses.
+- Handling of empty AI responses.
+- Integration of optional AI explanations into the invoice processing pipeline.
+- Inclusion of AI explanations in financial reports.
+- Verification that mocked tests do not require live API calls.
+
+Latest Verified Automated Test Results
 
 Test Module| Tests Passed| Failed
-Financial Validator| 15| 0
-Invoice Extractor| 8| 0
-Integrated Pipeline| 9| 0
-Financial Reporting| 5| 0
-Total| 37| 0
+Adaption Explanation| 9| 0
+Integrated Pipeline| 12| 0
+Financial Reporting| 6| 0
+Financial Validation| 13| 0
+Total| 40| 0
 
 Execution Details
 
 - Platform: GitHub Actions
-- Python Version: 3.11
+- Python version: 3.11
 - Workflow: FinDoc AI Python Tests
-- Workflow Run: #26
-- Commit: "1fe35a5"
+- Workflow run: #40
+- Verified integration commit: "ade9ec9"
 - Command: "python -m unittest discover -v"
-- Passed: 37
+- Passed: 40
 - Failed: 0
 
 Verification
 
-GitHub Actions run #26 completed successfully. All 37 automated tests passed.
+GitHub Actions run #40 completed successfully, with 40 automated test cases passing and no test failures.
 
-The tests cover invoice extraction, financial validation, input handling, duplicate detection, integrated processing and financial reporting.
+The tests verify financial validation, pipeline processing, financial reporting and the optional Adaption explanation integration using mocked responses.
+
+The Adaption API key is stored as a GitHub repository secret named "ADAPTION_API_KEY". It is not included in source code.
+
+Important: The automated tests use a mocked Adaption client. They verify the integration logic but do not establish that a live Adaption API request has succeeded. No live API verification is claimed.
 
 Remaining Limitations
 
-PDF extraction, OCR, AI-assisted explanations and production-scale evaluation have not yet been implemented or verified.
+- Direct PDF extraction is not implemented.
+- OCR and scanned-document processing are not implemented.
+- Live Adaption API verification is pending.
+- Testing uses sample invoice data and does not establish production-level accuracy.
+- Human review is required before acting on flagged invoices.
+- The prototype is not a production financial auditing system.
 
-These results demonstrate successful automated prototype testing and do not establish production-level accuracy.
+Current Development Status
 
-Current Status: 37 automated tests passed; prototype development continues.
+40 automated tests passed and 0 failed in GitHub Actions run #40.
+
+FinDoc AI is a working Python prototype with deterministic financial validation, invoice processing, evidence-based reporting and optional Adaption AI explanation integration.
+
+Further development will focus on live API verification, PDF ingestion, OCR, improved error handling and end-to-end evaluation.
