@@ -11,19 +11,15 @@ The main objective is to improve the transparency and reliability of invoice ana
 2. System Architecture Diagram
 
 flowchart TD
-    A[Invoice Text Input] --> B[Invoice Extraction]
-    B --> C[Structured Invoice Data]
-    C --> D[Data Validation and Normalization]
-    D --> E[Financial Validation Engine]
-    E --> F[Duplicate Invoice Detection]
-    F --> G[Evidence-Based Report Generation]
-    E --> H[Optional Adaption AI Explanation]
+    A["Invoice Text Input"] --> B["Invoice Extraction"]
+    B --> C["Structured Invoice Data"]
+    C --> D["Data Validation and Normalization"]
+    D --> E["Financial Validation Engine"]
+    E --> F["Duplicate Invoice Detection"]
+    F --> G["Evidence-Based Report Generation"]
+    E --> H["Optional Adaption AI Explanation"]
     H --> G
-    G --> I[Human Review]
-
-    style E fill:#d1fae5,stroke:#047857,color:#064e3b
-    style H fill:#dbeafe,stroke:#1d4ed8,color:#1e3a8a
-    style I fill:#fef3c7,stroke:#b45309,color:#78350f
+    G --> I["Human Review"]
 
 Architecture Workflow
 
