@@ -1,9 +1,11 @@
 
 import unittest
+from unittest.mock import patch
 
 from fin_doc_pipeline import (
     process_invoice_text,
-    process_invoice_texts
+    process_invoice_texts,
+    process_invoice_texts_with_ai
 )
 from financial_report import generate_financial_report
 
@@ -161,6 +163,97 @@ class TestFinDocPipeline(unittest.TestCase):
             TypeError, "Invoice input must be text"
         ):
             process_invoice_text(123)
+
+    @patch("adaption_explainer.explain_validation_results")
+    def test_ai_pipeline_returns_explanation(self, mock_explain):
+        mock_explain.return_value = (
+            "The invoice total does not match the calculated amount."
+        )
+
+        text = """
+        Invoice Number: INV-004
+        Vendor: Demo Traders
+        Date: 2026-12-04
+        Subtotal: 1000.00
+        GST: 180.00
+        Grand Total: 1100.00
+        """
+
+        invoices, results, explanation = (
+            process_invoice_texts_with_ai([text])
+        )
+
+        self.assertEqual(len(invoices), 1)
+        self.assertEqual(results[0]["status"], "REVIEW_REQUIRED")
+        self.assertIn("does not match", explanation)
+        mock_explain.assert_called_once_with(invoices, results)
+
+    @patch("adaption_explainer.explain_validation_results")
+    def test_ai_pipeline_with_multiple_invoices(self, mock_explain):
+        mock_explain.return_value = "Please review the flagged invoices."
+
+        texts = [
+            """
+            Invoice Number: INV-005
+            Vendor: ABC Traders
+            Date: 2026-12-05
+            Subtotal: 1000.00
+            GST: 180.00
+            Grand Total: 1180.00
+            """,
+            """
+            Invoice Number: INV-006
+            Vendor: XYZ Stores
+            Date: 2026-12-06
+            Subtotal: 2000.00
+            GST: 360.00
+            Grand Total: 2300.00
+            """
+        ]
+
+        invoices, results, explanation = (
+            process_invoice_texts_with_ai(texts)
+        )
+
+        self.assertEqual(len(invoices), 2)
+        self.assertEqual(len(results), 2)
+        self.assertEqual(
+            explanation,
+            "Please review the flagged invoices."
+        )
+        mock_explain.assert_called_once_with(invoices, results)
+
+    @patch("adaption_explainer.explain_validation_results")
+    def test_ai_pipeline_report_integration(self, mock_explain):
+        mock_explain.return_value = (
+            "The invoice total requires manual review."
+        )
+
+        text = """
+        Invoice Number: INV-007
+        Vendor: Test Traders
+        Date: 2026-12-07
+        Subtotal: 1000.00
+        GST: 180.00
+        Grand Total: 1100.00
+        """
+
+        invoices, results, explanation = (
+            process_invoice_texts_with_ai([text])
+        )
+
+        report = generate_financial_report(
+            invoices,
+            results,
+            ai_explanation=explanation
+        )
+
+        self.assertIn("ADAPTION AI EXPLANATION", report)
+        self.assertIn(
+            "The invoice total requires manual review.",
+            report
+        )
+        self.assertIn("TOTAL_MISMATCH", report)
 
 
 if __name__ == "__main__":
