@@ -8,18 +8,38 @@ The system uses deterministic Python validation as its source of truth and an op
 
 The main objective is to improve the transparency and reliability of invoice analysis by separating financial calculations from AI-generated explanations.
 
-2. System Architecture Diagram
+2. System Architecture
 
-flowchart TD
-    A["Invoice Text Input"] --> B["Invoice Extraction"]
-    B --> C["Structured Invoice Data"]
-    C --> D["Data Validation and Normalization"]
-    D --> E["Financial Validation Engine"]
-    E --> F["Duplicate Invoice Detection"]
-    F --> G["Evidence-Based Report Generation"]
-    E --> H["Optional Adaption AI Explanation"]
-    H --> G
-    G --> I["Human Review"]
+The following diagram represents the processing workflow of FinDoc AI:
+
+              INVOICE TEXT INPUT
+                      |
+                      v
+              INVOICE EXTRACTION
+                      |
+                      v
+            STRUCTURED INVOICE DATA
+                      |
+                      v
+       DATA VALIDATION AND NORMALIZATION
+                      |
+                      v
+          FINANCIAL VALIDATION ENGINE
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+       DUPLICATE          OPTIONAL ADAPTION
+       DETECTION          AI EXPLANATION
+             |                 |
+             +--------+--------+
+                      |
+                      v
+          EVIDENCE-BASED REPORT
+                 GENERATION
+                      |
+                      v
+                HUMAN REVIEW
 
 Architecture Workflow
 
@@ -95,13 +115,12 @@ The generated report supports human review. FinDoc AI is a research prototype an
 
 4. Technology Stack
 
-Technology| Purpose
-Python| Core implementation
-Python standard library| Extraction, validation and reporting
-Adaption SDK| Optional AI explanations
-GitHub| Version control
-GitHub Actions| Automated testing
-Python unittest| Unit and integration tests
+- Python — Core implementation.
+- Python standard library — Extraction, validation and reporting.
+- Adaption SDK — Optional AI explanations.
+- GitHub — Version control.
+- GitHub Actions — Automated testing.
+- Python unittest — Unit and integration tests.
 
 5. Testing and Verification
 
@@ -109,12 +128,12 @@ The latest recorded GitHub Actions run completed successfully with 40 automated 
 
 5.1 Latest Test Breakdown
 
-Test Module| Tests Passed
-Adaption Explanation| 9
-Integrated Pipeline| 12
-Financial Reporting| 6
-Financial Validation| 13
-Total| 40
+- Adaption Explanation: 9 tests passed.
+- Integrated Pipeline: 12 tests passed.
+- Financial Reporting: 6 tests passed.
+- Financial Validation: 13 tests passed.
+
+Total: 40 tests passed.
 
 5.2 Testing Environment
 
@@ -153,18 +172,22 @@ The project follows these security and reliability practices:
 
 7. Current Implementation Status
 
-Component| Status
-Invoice text extraction| Implemented
-Financial validation| Implemented
-Duplicate detection| Implemented
-Integrated processing pipeline| Implemented
-Evidence-based reporting| Implemented
-Optional Adaption explanation| Integrated
-Live Adaption API verification| Pending
-PDF extraction| Planned
-OCR processing| Planned
-User interface| Planned
-Production-scale evaluation| Planned
+Implemented:
+
+- Invoice text extraction
+- Financial validation
+- Duplicate detection
+- Integrated processing pipeline
+- Evidence-based reporting
+- Optional Adaption explanation integration
+
+Pending or planned:
+
+- Live Adaption API verification — Pending
+- PDF extraction — Planned
+- OCR processing — Planned
+- User interface — Planned
+- Production-scale evaluation — Planned
 
 8. Limitations and Future Work
 
