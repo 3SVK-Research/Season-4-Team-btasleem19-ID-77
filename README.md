@@ -27,33 +27,32 @@ Key Features
 - Deterministic Python validation remains the source of truth.
 - Automated Python testing through GitHub Actions.
 
-Repository Structure & Submission Requirements
-
-All project components are maintained inside this repository:
+Repository Structure
 
 - "paper.md" — Technical write-up and research paper.
 - "src/" — Python source code, implementation scripts and automated tests.
 - "assets/" — Architecture diagrams and project documentation.
-- ".github/workflows/" — Automated testing workflow.
+- ".github/workflows/" — Automated testing and manually triggered live Adaption verification workflows.
 
 Development and Testing Status
 
 - Core Python prototype implemented.
 - Invoice extraction, validation and reporting modules connected.
-- Optional Adaption AI explanation module implemented and tested using mocked responses.
-- 40 automated tests passed; 0 failed.
-- Latest verified GitHub Actions workflow: FinDoc AI Python Tests — Run #40.
+- Optional Adaption AI explanation module implemented.
+- 40 automated tests passed; 0 failed in the latest verified Python test run.
 - Python version: 3.11.
-- Live Adaption API verification is pending.
-- PDF ingestion and OCR remain future development tasks.
+- Live Adaption API integration successfully verified using a controlled synthetic invoice.
+- GitHub Actions live verification workflow completed successfully (Run #1, 44 seconds).
+- The live test detected a total mismatch: expected 1180.00, while the invoice showed 1100.00.
+- Adaption returned an AI explanation of the existing validation findings, which was included in the final financial report.
 
 Current Project Scope and Limitations
 
 The current prototype processes invoice text and uses transparent financial validation rules. AI explanations describe supplied validation findings and do not replace deterministic checks.
 
-Automated tests verify the integration using a mocked Adaption client; they do not confirm a successful live API request.
+Automated unit tests use mocked Adaption responses. The separate controlled live test confirms that an actual Adaption API request succeeded.
 
-The prototype is intended for research and development, not production financial auditing. Human review is required before acting on flagged results.
+PDF ingestion and OCR remain future development tasks. The prototype is intended for research and development, not production financial auditing. Human review is required before acting on flagged results.
 
 Team Commitment
 
