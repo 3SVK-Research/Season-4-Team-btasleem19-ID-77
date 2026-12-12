@@ -40,7 +40,7 @@ def explain_validation_results(invoices, results):
 
     from adaption import Adaption
 
-    client = Adaption(api_key=api_key)
+client = Adaption()
 
     evidence = []
 
