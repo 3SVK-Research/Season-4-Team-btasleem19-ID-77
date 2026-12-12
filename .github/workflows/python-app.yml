@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Install Adaption SDK
+        run: python -m pip install "adaption>=0.16.0"
+
       - name: Run all Python unit tests
         working-directory: src
         run: python -m unittest discover -v
