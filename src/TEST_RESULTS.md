@@ -1,12 +1,10 @@
 FinDoc AI — Automated Test Results
 
-16. Expanded Financial Validation and Automated Test Verification
+Expanded Financial Validation and Automated Test Verification
 
 The financial validation engine was strengthened with additional input checks, date validation and safer handling of invalid invoice records.
 
-The automated test suite was expanded to verify these improvements.
-
-New Financial Validation Coverage
+Financial Validation Coverage
 
 - Whitespace-only required fields.
 - Invalid date formats.
@@ -18,51 +16,30 @@ New Financial Validation Coverage
 
 Historical Verification
 
-- GitHub Actions workflow: FinDoc AI Python Tests
-- Python version: 3.11
-- Earlier test verification: 34 tests passed, 0 failed.
-- Workflow run: #19
-
-17. Expanded Pipeline Input Validation
-
-The integrated invoice processing pipeline was strengthened with input type validation.
-
-New Pipeline Test Coverage
-
-- Rejects non-list invoice input.
-- Rejects non-text items in an invoice list.
-- Rejects non-text input for single-invoice processing.
-
-Historical Verification
+Earlier verification
 
 - Platform: GitHub Actions
+- Workflow: FinDoc AI Python Tests
 - Python version: 3.11
+- Workflow run: #19
+- Tests passed: 34
+- Tests failed: 0
+
+Expanded pipeline input validation
+
 - Workflow: FinDoc AI Python Tests
 - Workflow run: #26
 - Commit: "1fe35a5"
 - Tests passed: 37
 - Tests failed: 0
 
-18. Adaption AI Integration and Latest Automated Test Verification
+Latest Automated Test Results
 
-FinDoc AI was extended with an optional Adaption AI explanation module.
+FinDoc AI includes an optional Adaption AI explanation module. It explains findings produced by the deterministic Python financial validation engine. AI does not replace the validation engine or independently determine whether an invoice is fraudulent.
 
-The integration explains findings produced by the deterministic Python financial validation engine. The AI component does not replace the validation engine or independently determine whether an invoice is fraudulent.
+Automated Test Coverage
 
-New Integration Coverage
-
-- Adaption explanation module input validation.
-- Missing API key handling.
-- Validation of invoice and result records.
-- Mocked Adaption client responses.
-- Handling of empty AI responses.
-- Integration of optional AI explanations into the invoice processing pipeline.
-- Inclusion of AI explanations in financial reports.
-- Verification that mocked tests do not require live API calls.
-
-Latest Verified Automated Test Results
-
-Test Module| Tests Passed| Failed
+Test Module| Passed| Failed
 Adaption Explanation| 9| 0
 Integrated Pipeline| 12| 0
 Financial Reporting| 6| 0
@@ -77,32 +54,53 @@ Execution Details
 - Workflow run: #40
 - Verified integration commit: "ade9ec9"
 - Command: "python -m unittest discover -v"
-- Passed: 40
-- Failed: 0
 
-Verification
+Result: 40 automated tests passed and 0 failed.
 
-GitHub Actions run #40 completed successfully, with 40 automated test cases passing and no test failures.
+These tests verify financial validation, pipeline processing, financial reporting and optional Adaption explanation integration using mocked responses.
 
-The tests verify financial validation, pipeline processing, financial reporting and the optional Adaption explanation integration using mocked responses.
+Live Adaption API Verification
 
-The Adaption API key is stored as a GitHub repository secret named "ADAPTION_API_KEY". It is not included in source code.
+A separate controlled live API test was successfully completed through GitHub Actions.
 
-Important: The automated tests use a mocked Adaption client. They verify the integration logic but do not establish that a live Adaption API request has succeeded. No live API verification is claimed.
+- Workflow: Live Adaption API Test
+- Workflow run: #1
+- Duration: 44 seconds
+- Result: Successful
+- Input: Synthetic test invoice "LIVE-TEST-001"
+
+Verified Financial Finding
+
+- Invoice subtotal: 1000.00
+- GST: 180.00
+- Expected total: 1180.00
+- Document grand total: 1100.00
+- Difference: 80.00
+- Validation status: "REVIEW_REQUIRED"
+- Finding: "TOTAL_MISMATCH"
+
+Adaption successfully returned an AI explanation of the existing validation finding. The explanation was included in the generated financial report.
+
+This confirms that the live API integration worked with the configured repository secret. The live test used synthetic data, not confidential financial documents.
+
+Security
+
+The Adaption API key is stored as a GitHub repository secret named "ADAPTION_API_KEY". It is not included in the source code.
+
+Mocked automated tests do not require live API calls. The separate live verification workflow is manually triggered.
 
 Remaining Limitations
 
 - Direct PDF extraction is not implemented.
 - OCR and scanned-document processing are not implemented.
-- Live Adaption API verification is pending.
 - Testing uses sample invoice data and does not establish production-level accuracy.
 - Human review is required before acting on flagged invoices.
 - The prototype is not a production financial auditing system.
 
 Current Development Status
 
-40 automated tests passed and 0 failed in GitHub Actions run #40.
+FinDoc AI is a working Python research prototype with invoice text extraction, deterministic financial validation, duplicate detection, evidence-based reporting and optional Adaption AI explanations.
 
-FinDoc AI is a working Python prototype with deterministic financial validation, invoice processing, evidence-based reporting and optional Adaption AI explanation integration.
+The project has successfully completed 40 automated tests and a separate live Adaption API verification.
 
-Further development will focus on live API verification, PDF ingestion, OCR, improved error handling and end-to-end evaluation.
+Further development may focus on PDF ingestion, OCR, improved error handling and broader end-to-end evaluation.
