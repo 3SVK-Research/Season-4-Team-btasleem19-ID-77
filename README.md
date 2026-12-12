@@ -13,7 +13,7 @@ Project Information
 
 Project Title: FinDoc AI — Intelligent Financial Document Analysis, Validation and Evidence-Based Reporting
 
-FinDoc AI is a Python-based prototype designed to extract invoice information from text, validate financial calculations, detect duplicate invoices and generate evidence-based financial reports.
+FinDoc AI is a Python-based research prototype designed to extract invoice information from text, validate financial calculations, detect duplicate invoices and generate evidence-based financial reports. It also includes optional Adaption AI-assisted explanations of existing validation findings.
 
 Key Features
 
@@ -22,6 +22,9 @@ Key Features
 - Date format and calendar-date validation.
 - Duplicate invoice detection.
 - Evidence-based financial validation reports.
+- Optional Adaption AI explanations of validation findings.
+- Integration of AI explanations into financial reports.
+- Deterministic Python validation remains the source of truth.
 - Automated Python testing through GitHub Actions.
 
 Repository Structure & Submission Requirements
@@ -37,14 +40,20 @@ Development and Testing Status
 
 - Core Python prototype implemented.
 - Invoice extraction, validation and reporting modules connected.
-- 37 automated tests passed; 0 failed.
-- Latest verified GitHub Actions workflow: FinDoc AI Python Tests — Run #26.
+- Optional Adaption AI explanation module implemented and tested using mocked responses.
+- 40 automated tests passed; 0 failed.
+- Latest verified GitHub Actions workflow: FinDoc AI Python Tests — Run #40.
 - Python version: 3.11.
-- PDF ingestion, OCR and AI-assisted analysis remain future development tasks.
+- Live Adaption API verification is pending.
+- PDF ingestion and OCR remain future development tasks.
 
-Current Project Scope
+Current Project Scope and Limitations
 
-The current prototype processes invoice text and uses transparent financial validation rules. It is a research and development prototype, not a production financial auditing system. Human review is required for flagged results.
+The current prototype processes invoice text and uses transparent financial validation rules. AI explanations describe supplied validation findings and do not replace deterministic checks.
+
+Automated tests verify the integration using a mocked Adaption client; they do not confirm a successful live API request.
+
+The prototype is intended for research and development, not production financial auditing. Human review is required before acting on flagged results.
 
 Team Commitment
 
