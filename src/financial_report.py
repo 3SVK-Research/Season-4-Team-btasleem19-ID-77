@@ -5,7 +5,7 @@ Creates transparent reports from invoice validation results.
 """
 
 
-def generate_financial_report(invoices, results):
+def generate_financial_report(invoices, results, ai_explanation=None):
     """Generate a readable report with findings and evidence."""
 
     report = []
@@ -59,10 +59,16 @@ def generate_financial_report(invoices, results):
                     "  Action: Verify the relevant invoice field manually."
                 )
 
+    if ai_explanation:
+        report.append("")
+        report.append("ADAPTION AI EXPLANATION")
+        report.append("-" * 30)
+        report.append(str(ai_explanation))
+
     report.append("")
     report.append("=" * 45)
     report.append("END OF REPORT")
-    
+
     return "\n".join(report)
 
 
