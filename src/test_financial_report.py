@@ -90,7 +90,34 @@ class TestFinancialReport(unittest.TestCase):
         self.assertIn("Invoice date is missing.", report)
         self.assertIn("Verify the relevant invoice field manually.", report)
 
+    def test_adaption_ai_explanation(self):
+        invoices = [{
+            "invoice_number": "INV-004",
+            "vendor": "Demo Traders"
+        }]
+        results = [{
+            "status": "REVIEW_REQUIRED",
+            "findings": [{
+                "type": "MISSING_FIELD",
+                "message": "Invoice date is missing."
+            }]
+        }]
+
+        explanation = (
+            "The invoice date is missing. "
+            "Please review the original document."
+        )
+
+        report = generate_financial_report(
+            invoices,
+            results,
+            ai_explanation=explanation
+        )
+
+        self.assertIn("ADAPTION AI EXPLANATION", report)
+        self.assertIn(explanation, report)
+        self.assertIn("MISSING_FIELD", report)
+
 
 if __name__ == "__main__":
     unittest.main()
-      
