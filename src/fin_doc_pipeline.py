@@ -1,3 +1,4 @@
+
 """
 FinDoc AI - Integrated Financial Document Pipeline
 Extracts, validates and checks multiple financial invoices.
@@ -38,6 +39,23 @@ def process_invoice_text(invoice_text):
     invoices, results = process_invoice_texts([invoice_text])
 
     return invoices[0], results
+
+
+def process_invoice_texts_with_ai(invoice_texts):
+    """
+    Process invoices and optionally explain validation findings
+    using Adaption AI.
+
+    This function makes an API request only when explicitly called.
+    """
+
+    from adaption_explainer import explain_validation_results
+
+    invoices, results = process_invoice_texts(invoice_texts)
+
+    explanation = explain_validation_results(invoices, results)
+
+    return invoices, results, explanation
 
 
 if __name__ == "__main__":
